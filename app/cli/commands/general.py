@@ -168,6 +168,14 @@ def investigate_command(
                 output=output,
             )
         )
+    except RuntimeError as err:
+        capture_investigation_failed()
+        from app.cli.errors import OpenSREError
+
+        raise OpenSREError(
+            str(err),
+            suggestion="Run `opensre onboard` to configure your LLM provider and API keys.",
+        ) from err
     except Exception:
         capture_investigation_failed()
         raise

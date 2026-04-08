@@ -278,11 +278,11 @@ clean:
 
 # Lint code
 lint:
-	ruff check app/ tests/
+	$(PYTHON) -m ruff check app/ tests/
 
 # Format code
 format:
-	ruff format app/ tests/
+	$(PYTHON) -m ruff format app/ tests/
 
 # Type check
 typecheck:

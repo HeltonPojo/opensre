@@ -93,10 +93,10 @@ def render_health_report(
     console.print()
 
     table = Table(title="Integration Checks", box=box.SIMPLE_HEAVY, show_lines=False)
-    table.add_column("Service", style="bold cyan")
-    table.add_column("Source", style="dim")
-    table.add_column("Status")
-    table.add_column("Detail")
+    table.add_column("Service", style="bold cyan", min_width=10)
+    table.add_column("Source", style="dim", min_width=8)
+    table.add_column("Status", min_width=8, no_wrap=True)
+    table.add_column("Detail", max_width=60, overflow="fold")
 
     for result in normalized_results:
         table.add_row(
